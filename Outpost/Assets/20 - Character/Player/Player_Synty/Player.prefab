@@ -691,6 +691,10 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: a3a348fc313b53a44ab5b8f348e2a5eb, type: 2}
+    - target: {fileID: 5866666021909216657, guid: bfa42ba6d484e4e448024c9acf736ce9, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6315765792793278136, guid: bfa42ba6d484e4e448024c9acf736ce9, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -834,11 +838,11 @@ MonoBehaviour:
   _forwardStrafeMinThreshold: -55
   _forwardStrafeMaxThreshold: 125
   _forwardStrafe: 1
-  _rearRayPos: {fileID: 0}
-  _frontRayPos: {fileID: 0}
+  _rearRayPos: {fileID: 4171247464258457157}
+  _frontRayPos: {fileID: 7913516002533765660}
   _groundLayerMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   _inclineAngle: 0
   _groundedOffset: -0.14
   _jumpForce: 10

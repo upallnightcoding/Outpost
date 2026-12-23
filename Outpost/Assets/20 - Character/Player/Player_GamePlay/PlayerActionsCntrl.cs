@@ -1,8 +1,9 @@
+using Outpost;
 using UnityEngine;
 
 namespace OutPost
 {
-    public class PlayerMovementCntrl : MonoBehaviour
+    public class PlayerActionsCntrl : MonoBehaviour
     {
         [Header("Camera Settings")]
         [SerializeField] private Transform cameraTransform;
@@ -19,23 +20,27 @@ namespace OutPost
         [Header("Animation Settings")]
         [SerializeField] private float animationDampTime = 0.1f;
 
-        private InputSystemActions playerInputAction;
-        private CharacterController characterController;
+        // Associated Controllers
+        //-----------------------
+        private CharacterController charCntrl;
+        private InputReaderCntrl inputReader;
         private Animator animator;
 
         private Vector2 movementInput;
         private Vector3 movementDirection;
 
+        private InputActionButton inputActionButton;
+
         private float verticalVelocity;
 
         private static readonly int SpeedHash = Animator.StringToHash("Speed");
 
+
         private void Awake()
         {
-            playerInputAction = new InputSystemActions();
-
-            characterController = GetComponent<CharacterController>();
-            animator = GetComponent<Animator>();
+            charCntrl   = GetComponent<CharacterController>();
+            inputReader = GetComponent<InputReaderCntrl>();
+            animator    = GetComponent<Animator>();
 
             // CharacterController handles movement, not root motion.
             animator.applyRootMotion = false;
@@ -46,29 +51,17 @@ namespace OutPost
             }
         }
 
-        private void OnEnable()
-        {
-            playerInputAction.Player.Enable();
-        }
-
-        private void OnDisable()
-        {
-            playerInputAction.Player.Disable();
-        }
-
         private void Update()
         {
             ReadPlayerInput();
-            CalculateMovementDirection();
-            RotatePlayer();
-            MovePlayer();
+            HandlePlayerMovement();
+            HandlePlayerButtons();
             UpdateAnimator();
         }
 
         private void ReadPlayerInput()
         {
-            movementInput =
-                playerInputAction.Player.Move.ReadValue<Vector2>();
+            movementInput = inputReader.movePosition;
 
             if (movementInput.magnitude < inputDeadZone)
             {
@@ -78,6 +71,28 @@ namespace OutPost
             movementInput = Vector2.ClampMagnitude(
                 movementInput, 1f
             );
+
+            inputActionButton = inputReader.inputActionButton;
+        }
+
+        private void HandlePlayerButtons()
+        {
+            switch(inputActionButton)
+            {
+                case InputActionButton.ATTACK_LITE_DOWN:
+                    Debug.Log("Attack Lite Down ...");
+                    break;
+                case InputActionButton.ATTACK_LITE_UP:
+                    Debug.Log("Attack Lite Up ...");
+                    break;
+            }
+        }
+
+        private void HandlePlayerMovement()
+        {
+            CalculateMovementDirection();
+            RotatePlayer();
+            MovePlayer();
         }
 
         private void CalculateMovementDirection()
@@ -141,7 +156,7 @@ namespace OutPost
         private void MovePlayer()
         {
             // Maintain a small downward force while grounded.
-            if (characterController.isGrounded &&
+            if (charCntrl.isGrounded &&
                 verticalVelocity < 0f)
             {
                 verticalVelocity = groundedForce;
@@ -160,8 +175,8 @@ namespace OutPost
                 Vector3.up * verticalVelocity;
 
             // CharacterController.Move expects displacement.
-            characterController.Move(
-                velocity * 1.0f * Time.deltaTime
+            charCntrl.Move(
+                velocity * 2.0f * Time.deltaTime
             );
         }
 
@@ -175,12 +190,16 @@ namespace OutPost
                 animationDampTime,
                 Time.deltaTime
             );
-        }
 
-        private void OnDestroy()
-        {
-            playerInputAction?.Dispose();
+            switch(inputActionButton)
+            {
+                case InputActionButton.ATTACK_LITE_DOWN:
+                    animator.SetBool("IsAiming", true);
+                    break;
+                case InputActionButton.ATTACK_LITE_UP:
+                    animator.SetBool("IsAiming", false);
+                    break;
+            }
         }
-        
     }
 }

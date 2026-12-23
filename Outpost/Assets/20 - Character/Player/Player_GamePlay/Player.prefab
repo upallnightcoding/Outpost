@@ -237,6 +237,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f36b653db8758547a142423a9099968, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponsCntrl
+  ammoPrefab: {fileID: 127430, guid: 375add0edbae4c748b6804122d300826, type: 3}
 --- !u!1 &8480300981984363066
 GameObject:
   m_ObjectHideFlags: 0

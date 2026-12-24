@@ -33,6 +33,7 @@ namespace SciFiArsenal
             if (muzzleParticle)
             {
 				muzzleParticle = Instantiate(muzzleParticle, myTransform.position, Quaternion.LookRotation(-myTransform.forward)) as GameObject;
+                //muzzleParticle = Instantiate(muzzleParticle, myTransform.position, myTransform.rotation) as GameObject;
 
                 Destroy(muzzleParticle, 1.5f); // Lifetime of muzzle effect.
             }

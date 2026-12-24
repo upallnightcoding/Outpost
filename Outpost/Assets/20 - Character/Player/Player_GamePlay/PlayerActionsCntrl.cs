@@ -5,9 +5,6 @@ namespace OutPost
 {
     public class PlayerActionsCntrl : MonoBehaviour
     {
-        [Header("Camera Settings")]
-        [SerializeField] private Transform cameraTransform;
-
         [Header("Movement Settings")]
         [SerializeField] private float moveSpeed = 5f;
         [SerializeField] private float rotationSpeed = 720f;
@@ -29,12 +26,13 @@ namespace OutPost
         private Vector2 movementInput;
         private Vector3 movementDirection;
 
+        private Transform cameraTransform;
+
         private InputActionButton inputActionButton;
 
         private float verticalVelocity;
 
-        private static readonly int SpeedHash = Animator.StringToHash("Speed");
-
+        private readonly int SpeedHash = Animator.StringToHash("Speed");
 
         private void Awake()
         {
@@ -42,13 +40,9 @@ namespace OutPost
             inputReader = GetComponent<InputReaderCntrl>();
             animator    = GetComponent<Animator>();
 
-            // CharacterController handles movement, not root motion.
             animator.applyRootMotion = false;
 
-            if (cameraTransform == null && Camera.main != null)
-            {
-                cameraTransform = Camera.main.transform;
-            }
+            cameraTransform = Camera.main.transform;
         }
 
         private void Update()

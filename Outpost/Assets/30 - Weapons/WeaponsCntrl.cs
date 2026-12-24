@@ -4,6 +4,7 @@ using UnityEngine;
 public class WeaponsCntrl : MonoBehaviour
 {
     [SerializeField] private GameObject ammoPrefab;
+    [SerializeField] private GunCntrl gun;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -15,6 +16,7 @@ public class WeaponsCntrl : MonoBehaviour
     {
         Vector3 position = Vector3.zero;
 
-        GameObject go = Instantiate(ammoPrefab, position, Quaternion.identity);
+        GameObject go = Instantiate(ammoPrefab, gun.GetFirePoint(), Quaternion.identity);
+
     }
 }

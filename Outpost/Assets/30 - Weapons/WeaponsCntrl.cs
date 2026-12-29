@@ -1,10 +1,13 @@
-using TMPro.Examples;
+using System.Collections;
 using UnityEngine;
 
 public class WeaponsCntrl : MonoBehaviour
 {
-    [SerializeField] private GameObject ammoPrefab;
+    [SerializeField] private AmmoSO ammo;
     [SerializeField] private GunCntrl gun;
+    [SerializeField] private GameObject projectilePrefab;
+
+    private bool alreadyFiring = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -14,9 +17,30 @@ public class WeaponsCntrl : MonoBehaviour
 
    public void Weapons_Attack_Lite()
     {
-        Vector3 position = Vector3.zero;
+        if (alreadyFiring) return;
 
-        GameObject go = Instantiate(ammoPrefab, gun.GetFirePoint(), Quaternion.identity);
+        alreadyFiring = true;
 
+        StartCoroutine(AutomaticFirer(ammo));
+    }
+
+    private IEnumerator AutomaticFirer(AmmoSO ammo)
+    {
+        int count = 0;
+
+        while (count < 10)
+        {
+            Vector3 position = gun.GetFirePoint();
+            Vector3 direction = gameObject.transform.forward;
+
+            GameObject projectile = Instantiate(projectilePrefab, position, Quaternion.identity);
+            projectile.GetComponent<ProjectileCntrl>().FireAmmo(ammo, position, direction);
+
+            yield return new WaitForSeconds(0.15f);
+
+            count++;
+        }
+
+        alreadyFiring = false;
     }
 }

@@ -7,7 +7,7 @@ namespace OutPost
     {
         [Header("Movement Settings")]
         [SerializeField] private float moveSpeed = 5f;
-        [SerializeField] private float rotationSpeed = 720f;
+        [SerializeField] private float rotationSpeed = 100.0f;
         [SerializeField] private float inputDeadZone = 0.1f;
 
         [Header("Gravity Settings")]
@@ -55,16 +55,16 @@ namespace OutPost
 
         private void ReadPlayerInput()
         {
-            movementInput = inputReader.movePosition;
+            movementInput = inputReader.movePosition * 5.0f;
 
             if (movementInput.magnitude < inputDeadZone)
             {
                 movementInput = Vector2.zero;
             }
 
-            movementInput = Vector2.ClampMagnitude(
-                movementInput, 1f
-            );
+            //movementInput = Vector2.ClampMagnitude(
+              //  movementInput, 1.0f
+            //);
 
             inputActionButton = inputReader.inputActionButton;
         }
@@ -140,11 +140,13 @@ namespace OutPost
                     Vector3.up
                 );
 
-            transform.rotation = Quaternion.RotateTowards(
+            transform.rotation = targetRotation;
+
+            /*transform.rotation = Quaternion.RotateTowards(
                 transform.rotation,
                 targetRotation,
                 rotationSpeed * Time.deltaTime
-            );
+            );*/
         }
 
         private void MovePlayer()

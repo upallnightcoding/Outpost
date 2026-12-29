@@ -211,9 +211,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c12c118e4a4618340b79a525db428148, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementCntrl
-  cameraTransform: {fileID: 0}
   moveSpeed: 2
-  rotationSpeed: 720
+  rotationSpeed: 100
   inputDeadZone: 0.1
   gravity: -9.81
   groundedForce: -2
@@ -269,8 +268,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f36b653db8758547a142423a9099968, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponsCntrl
-  ammoPrefab: {fileID: 103170, guid: 8a18fb05b16e27b4c97f18e9cbfa2e3a, type: 3}
+  ammo: {fileID: 11400000, guid: 5766246b83252104da077a4f8fbd1ff3, type: 2}
   gun: {fileID: 8669904902141658379}
+  projectilePrefab: {fileID: 984287023563042044, guid: bbbe4907926ab994ca957d094283166b, type: 3}
 --- !u!1 &8480300981984363066
 GameObject:
   m_ObjectHideFlags: 0

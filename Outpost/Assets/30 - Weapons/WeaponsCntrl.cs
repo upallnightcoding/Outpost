@@ -36,7 +36,7 @@ public class WeaponsCntrl : MonoBehaviour
             GameObject projectile = Instantiate(projectilePrefab, position, Quaternion.identity);
             projectile.GetComponent<ProjectileCntrl>().FireAmmo(ammo, position, direction);
 
-            yield return new WaitForSeconds(0.15f);
+            yield return new WaitForSeconds(0.25f);
 
             count++;
         }

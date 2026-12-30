@@ -34,11 +34,14 @@ namespace OutPost
 
         private readonly int SpeedHash = Animator.StringToHash("Speed");
 
+        private WeaponsCntrl weapons;
+
         private void Awake()
         {
             charCntrl   = GetComponent<CharacterController>();
             inputReader = GetComponent<InputReaderCntrl>();
             animator    = GetComponent<Animator>();
+            weapons     = GetComponent<WeaponsCntrl>();
 
             animator.applyRootMotion = false;
 
@@ -49,13 +52,13 @@ namespace OutPost
         {
             ReadPlayerInput();
             HandlePlayerMovement();
-            HandlePlayerButtons();
+            //HandlePlayerButtons();
             UpdateAnimator();
         }
 
         private void ReadPlayerInput()
         {
-            movementInput = inputReader.movePosition * 5.0f;
+            movementInput = inputReader.movePosition;
 
             if (movementInput.magnitude < inputDeadZone)
             {
@@ -69,7 +72,7 @@ namespace OutPost
             inputActionButton = inputReader.inputActionButton;
         }
 
-        private void HandlePlayerButtons()
+        /*private void HandlePlayerButtons()
         {
             switch(inputActionButton)
             {
@@ -80,7 +83,7 @@ namespace OutPost
                     Debug.Log("Attack Lite Up ...");
                     break;
             }
-        }
+        }*/
 
         private void HandlePlayerMovement()
         {
@@ -179,7 +182,7 @@ namespace OutPost
         private void UpdateAnimator()
         {
             float speed = movementInput.magnitude;
-
+            
             animator.SetFloat(
                 SpeedHash,
                 speed,
@@ -190,10 +193,10 @@ namespace OutPost
             switch(inputActionButton)
             {
                 case InputActionButton.ATTACK_LITE_DOWN:
-                    animator.SetBool("IsAiming", true);
+                    weapons.SetAiming();
                     break;
                 case InputActionButton.ATTACK_LITE_UP:
-                    animator.SetBool("IsAiming", false);
+                    weapons.StopWeaponsAttackLite();
                     break;
             }
         }

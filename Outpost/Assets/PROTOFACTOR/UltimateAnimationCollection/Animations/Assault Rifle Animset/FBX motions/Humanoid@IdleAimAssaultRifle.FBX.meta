@@ -419,7 +419,7 @@ ModelImporter:
       curves: []
       events:
       - time: 0.17132868
-        functionName: Weapons_Attack_Lite
+        functionName: StartWeaponsAttackLite
         data: 
         objectReferenceParameter: {instanceID: 0}
         floatParameter: 0

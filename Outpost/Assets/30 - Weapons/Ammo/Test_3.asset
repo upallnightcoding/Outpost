@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9176954155359e745b9440dfa7cdda09, type: 3}
+  m_Name: Test_3
+  m_EditorClassIdentifier: Assembly-CSharp::AmmoSO
+  muzzlePrefab: {fileID: 155370, guid: 305b569edd0d3064dbacb12c18cd793c, type: 3}
+  projectilePrefab: {fileID: 196044, guid: 1e84f30cb39097c4ab5119e76519f052, type: 3}
+  impactPrefab: {fileID: 106912, guid: 4b9e43a944152244ca604be083c60547, type: 3}
+  speed: 200
+  fireInterval: 0.15
+  bulletsPerAround: 10

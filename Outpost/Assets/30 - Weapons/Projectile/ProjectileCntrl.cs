@@ -1,20 +1,16 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class ProjectileCntrl : MonoBehaviour
 {
     private bool isColliding = false;
 
-    private Rigidbody rigidBody = null;
-
     private AmmoSO ammo = null;
 
     private GameObject projectile = null;
 
-    public void Awake()
-    {
-        rigidBody = GetComponent<Rigidbody>();
-    }
+    private Rigidbody rigidBody = null;
 
     /**
      * FireAmmo() - 
@@ -24,22 +20,21 @@ public class ProjectileCntrl : MonoBehaviour
         this.ammo = ammo;
 
         GameObject muzzle = Instantiate(ammo.muzzlePrefab, position, Quaternion.LookRotation(-direction));
+        Destroy(muzzle, 0.1f);
 
         projectile = Instantiate(ammo.projectilePrefab, gameObject.transform);
         projectile.transform.position = position;
-        rigidBody.AddForce(direction * ammo.speed, ForceMode.Impulse);
+        projectile.transform.rotation = Quaternion.LookRotation(direction);
+
+        rigidBody = GetComponent<Rigidbody>();
 
         // NOTE: This Destroy is not removing all of the projectile
-        Destroy(muzzle, 3.0f);
-        Destroy(projectile, 3.0f);
     }
 
     private void OnCollisionEnter(Collision collision)
     {
         if (!isColliding && (!collision.gameObject.CompareTag("GUN")))
         {
-            Debug.Log($"On Collision Enter ... {collision.gameObject.tag}");
-
             isColliding = true;
 
             rigidBody.linearVelocity = Vector3.zero;
@@ -47,6 +42,7 @@ public class ProjectileCntrl : MonoBehaviour
             rigidBody.isKinematic = true;
 
             GameObject impact = Instantiate(ammo.impactPrefab, gameObject.transform);
+            impact.transform.position = projectile.transform.position;
 
             Destroy(projectile);
 

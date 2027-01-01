@@ -9,7 +9,7 @@ public class WeaponsCntrl : MonoBehaviour
 
     private bool alreadyFiring = false;
 
-    private bool isAiming = false;
+    private bool isAimingSw = false;
 
     private Animator animator;
 
@@ -23,15 +23,23 @@ public class WeaponsCntrl : MonoBehaviour
         
     }
 
+    /**
+     * isAiming() - 
+     */
+    public bool isAiming()
+    {
+        return (isAimingSw);
+    }
+
     /** 
-     * SetAiming() - Set the aiming mode to make sure the firing is allowed.  
+     * SetIsAiming() - Set the aiming mode to make sure the firing is allowed.  
      * This makes sure that firing can be started and stopped correctly.  It 
      * possible for the player to release the attack button before actual
      * firing has begun.
      */
-    public void SetAiming()
+    public void SetIsAiming()
     {
-        isAiming = true;
+        isAimingSw = true;
 
         animator.SetBool("IsAiming", true);
     }
@@ -43,7 +51,7 @@ public class WeaponsCntrl : MonoBehaviour
      */
     public void StartWeaponsAttackLite()
     {
-        if (isAiming && !alreadyFiring)
+        if (isAimingSw && !alreadyFiring)
         {
             alreadyFiring = true;
 
@@ -60,7 +68,7 @@ public class WeaponsCntrl : MonoBehaviour
     {
         animator.SetBool("IsAiming", false);
         alreadyFiring = false;
-        isAiming = false;
+        isAimingSw = false;
      }
 
     /**
@@ -75,10 +83,7 @@ public class WeaponsCntrl : MonoBehaviour
             Vector3 position = gun.GetFirePoint();
             Vector3 direction = gameObject.transform.forward;
 
-            GameObject projectile = Instantiate(projectilePrefab, position, Quaternion.identity);
-            projectile.GetComponent<ProjectileCntrl>().FireAmmo(ammo, position, direction);
-            projectile.GetComponent<Rigidbody>().AddForce(direction * ammo.speed, ForceMode.Impulse);
-            Destroy(projectile, 5.0f);
+            ammo.Fire(position, direction);
 
             yield return new WaitForSeconds(ammo.fireInterval);
 

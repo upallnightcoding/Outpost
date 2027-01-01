@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro.Examples;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -12,23 +13,17 @@ public class ProjectileCntrl : MonoBehaviour
 
     private Rigidbody rigidBody = null;
 
+    private void Awake()
+    {
+        rigidBody = GetComponent<Rigidbody>();
+    }
+
     /**
      * FireAmmo() - 
      */
-    public void FireAmmo(AmmoSO ammo, Vector3 position, Vector3 direction)
+    public void FireAmmo(AmmoSO ammo)
     {
         this.ammo = ammo;
-
-        GameObject muzzle = Instantiate(ammo.muzzlePrefab, position, Quaternion.LookRotation(-direction));
-        Destroy(muzzle, 0.1f);
-
-        projectile = Instantiate(ammo.projectilePrefab, gameObject.transform);
-        projectile.transform.position = position;
-        projectile.transform.rotation = Quaternion.LookRotation(direction);
-
-        rigidBody = GetComponent<Rigidbody>();
-
-        // NOTE: This Destroy is not removing all of the projectile
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -42,11 +37,18 @@ public class ProjectileCntrl : MonoBehaviour
             rigidBody.isKinematic = true;
 
             GameObject impact = Instantiate(ammo.impactPrefab, gameObject.transform);
-            impact.transform.position = projectile.transform.position;
+            impact.transform.position = gameObject.transform.position;
 
-            Destroy(projectile);
+            if (collision.gameObject.TryGetComponent<DamageCntrl>(out DamageCntrl damageCntrl))
+            {
+                Debug.Log("Update Damage Cntrl ...");
+
+                damageCntrl.ApplyDamage(15.0f);
+            } 
 
             Destroy(gameObject, 1.0f);
+
+            Destroy(impact, 1.0f);
         }
     }
 }

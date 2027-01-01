@@ -458,7 +458,7 @@ MonoBehaviour:
       Enabled: 1
       Input:
         InputAction: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-        Gain: 50
+        Gain: 100
         CancelDeltaTime: 0
       InputValue: 0
       Driver:
@@ -469,7 +469,7 @@ MonoBehaviour:
       Enabled: 1
       Input:
         InputAction: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-        Gain: 50
+        Gain: 100
         CancelDeltaTime: 0
       InputValue: 0
       Driver:
@@ -480,7 +480,7 @@ MonoBehaviour:
       Enabled: 1
       Input:
         InputAction: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-        Gain: 50
+        Gain: 100
         CancelDeltaTime: 0
       InputValue: 0
       Driver:
@@ -651,8 +651,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bda711736a49b0d43b0b43a488cf3adf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrainingGroundCntrl
+  player: {fileID: 1406200543}
   tileBasic: {fileID: 8573750184933766353, guid: cc65803f0566dec409d78edb5dd1ca75, type: 3}
   tileBlock: {fileID: 8573750184933766353, guid: 34ccacb47acdaef4ea15ac0360c9bb85, type: 3}
+  tileTurret1: {fileID: 8573750184933766353, guid: 7a2145899eb32914c89605bf7559e591, type: 3}
+  tileTurret2: {fileID: 8573750184933766353, guid: bb356ea2539ae0a4e8f7fd9364359a49, type: 3}
   width: 11
   height: 11
   tileSize: 5
@@ -728,6 +731,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6477a8d7541c4a849a1206009fbd72cf, type: 3}
+--- !u!1 &1406200543 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4604481544115386383, guid: 6477a8d7541c4a849a1206009fbd72cf, type: 3}
+  m_PrefabInstance: {fileID: 1328151980}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1650758662 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7782655403769223513, guid: 6477a8d7541c4a849a1206009fbd72cf, type: 3}

@@ -190,10 +190,24 @@ namespace OutPost
                 Time.deltaTime
             );
 
-            switch(inputActionButton)
+            animator.SetFloat(
+                "SpeedX",
+                movementInput.x,
+                animationDampTime,
+                Time.deltaTime
+            );
+
+            animator.SetFloat(
+                "SpeedY",
+                movementInput.y,
+                animationDampTime,
+                Time.deltaTime
+            );
+
+            switch (inputActionButton)
             {
                 case InputActionButton.ATTACK_LITE_DOWN:
-                    weapons.SetAiming();
+                    weapons.SetIsAiming();
                     break;
                 case InputActionButton.ATTACK_LITE_UP:
                     weapons.StopWeaponsAttackLite();

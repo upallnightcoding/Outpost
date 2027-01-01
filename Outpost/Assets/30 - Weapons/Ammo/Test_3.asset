@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9176954155359e745b9440dfa7cdda09, type: 3}
   m_Name: Test_3
   m_EditorClassIdentifier: Assembly-CSharp::AmmoSO
+  projectilePrefab: {fileID: 984287023563042044, guid: bbbe4907926ab994ca957d094283166b, type: 3}
   muzzlePrefab: {fileID: 155370, guid: 305b569edd0d3064dbacb12c18cd793c, type: 3}
-  projectilePrefab: {fileID: 196044, guid: 1e84f30cb39097c4ab5119e76519f052, type: 3}
+  misslePrefab: {fileID: 182230, guid: baf8e6f4df3d85e4480e520c15c727d5, type: 3}
   impactPrefab: {fileID: 106912, guid: 4b9e43a944152244ca604be083c60547, type: 3}
   speed: 200
   fireInterval: 0.15
-  bulletsPerAround: 10
+  bulletsPerAround: 100
